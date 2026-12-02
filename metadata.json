@@ -1,0 +1,30 @@
+{
+  "cli_version": "0.10.6",
+  "checkpoint_id": "01M8TW2RNMDBPXGK97DE6T7ATV",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 4,
+  "files_touched": [
+    "react/job-applicants/apps/api/package.json",
+    "react/job-applicants/apps/web/src/components/app-sidebar.tsx",
+    "react/job-applicants/apps/web/src/i18n/index.ts",
+    "react/job-applicants/apps/web/src/modules/applicants/sections/basic-info/lib/location.ts",
+    "react/job-applicants/apps/web/vitest.config.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 438426,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 10675584,
+    "output_tokens": 33504,
+    "api_call_count": 150
+  }
+}
