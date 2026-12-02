@@ -1,0 +1,48 @@
+Inspect our existing GitHub Actions workflow under `.github/workflows/` and our local Playwright end-to-end and axe accessibility test configuration.
+
+Update the CI workflow so Playwright end-to-end and axe accessibility tests run automatically in GitHub Actions alongside our existing build and Vitest steps.
+
+Before making changes, check and handle:
+1. How the web frontend and backend API are started and what database or environment variables they require in CI (e.g., MySQL service container, `.env` secrets, migrations, or seed data).
+2. Installing only the required Playwright browser binary (such as Chromium) with caching if supported to keep runner time low.
+3. Configuring Playwright's `webServer` (or startup script) so the app and API are ready before tests execute, and ensuring headless mode and CI retries/workers are configured cleanly.
+4. Uploading the Playwright HTML report or trace artifacts on test failure so failures can be debugged in GitHub Actions.
+
+Show me the proposed YAML and config changes first, and note any GitHub repository secrets I need to add manually.
+
+
+work on the following project: `react/job-applicants`
+
+---
+
+First show me `git diff playwright.config.ts apps/api/package.json` so we do not overwrite any of my uncommitted changes. Once merged cleanly, apply both the `.github/workflows/ci.yml` and `playwright.config.ts` updates.
+
+---
+
+Our GitHub Actions CI run failed on `npm run test:e2e` with:
+`node: .env.test: not found` (exit code 9) when running `npm run dev:e2e -w api`.
+
+Inspect `react/job-applicants/apps/api/package.json` and any `.env.test.example` or database seed scripts (`db:seed:test`) to see what environment variables `apps/api` expects in `NODE_ENV=test`.
+
+Fix this cleanly so `dev:e2e` (and any test setup/seed scripts) work both:
+1. Locally when `.env.test` exists on disk.
+2. In GitHub Actions CI when `.env.test` is absent and env vars like `DATABASE_URL` are provided by the environment (e.g., using `--env-file-if-exists=.env.test` in Node 22 or a CI script/step, plus ensuring any required env vars like `JWT_SECRET` or `SESSION_SECRET` are set in `.github/workflows/ci.yml` if needed).
+
+Apply the fix and show me the `git diff`.
+
+---
+
+In GitHub Actions CI, 8 of 10 Playwright tests passed (including setup, accessibility, create, edit, and delete), and only test #9 failed in 9ms:
+`[restore-setup] › tests/e2e/restore-setup.ts:4:5 › prepare restore test database`
+
+Inspect `react/job-applicants/tests/e2e/restore-setup.ts` (and compare it with `tests/e2e/setup.ts` and `tests/e2e/delete-setup.ts`) as well as any underlying package scripts or helper files it calls.
+
+Fix whatever failed in `restore-setup.ts` when `.env.test` is not present on disk in CI (such as a hardcoded `--env-file=.env.test` or `dotenv -e .env.test` reference), verify `restore-setup.ts` and `restore-applicant.spec.ts` work cleanly without `.env.test`, and show me the `git diff`.
+
+---
+
+why use cmd.exe when we can use bash.exe or pwsh.exe? which are independent of os?
+
+---
+
+i don't understand speak in simple langauge
