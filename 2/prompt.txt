@@ -1,0 +1,18 @@
+Inspect our existing GitHub Actions workflow under `.github/workflows/` and our local Playwright end-to-end and axe accessibility test configuration.
+
+Update the CI workflow so Playwright end-to-end and axe accessibility tests run automatically in GitHub Actions alongside our existing build and Vitest steps.
+
+Before making changes, check and handle:
+1. How the web frontend and backend API are started and what database or environment variables they require in CI (e.g., MySQL service container, `.env` secrets, migrations, or seed data).
+2. Installing only the required Playwright browser binary (such as Chromium) with caching if supported to keep runner time low.
+3. Configuring Playwright's `webServer` (or startup script) so the app and API are ready before tests execute, and ensuring headless mode and CI retries/workers are configured cleanly.
+4. Uploading the Playwright HTML report or trace artifacts on test failure so failures can be debugged in GitHub Actions.
+
+Show me the proposed YAML and config changes first, and note any GitHub repository secrets I need to add manually.
+
+
+work on the following project: `react/job-applicants`
+
+---
+
+First show me `git diff playwright.config.ts apps/api/package.json` so we do not overwrite any of my uncommitted changes. Once merged cleanly, apply both the `.github/workflows/ci.yml` and `playwright.config.ts` updates.
