@@ -9,8 +9,8 @@
     "scripts": {
         "seed:local:basic-info": "tsx --env-file=../../apps/api/.env src/seed-basic-info.ts",
         "seed:aiven:basic-info": "tsx --env-file=../../apps/api/.env.aiven src/seed-basic-info.ts",
-        "seed:e2e": "tsx --env-file=../../apps/api/.env.test src/seed-e2e.ts",
-        "prepare:e2e": "tsx --env-file=../../apps/api/.env.test src/prepare-e2e.ts"
+        "seed:e2e": "node --env-file-if-exists=../../apps/api/.env.test --import tsx src/seed-e2e.ts",
+        "prepare:e2e": "node --env-file-if-exists=../../apps/api/.env.test --import tsx src/prepare-e2e.ts"
     },
     "dependencies": {
         "@countrystatecity/countries": "^1.0.9",
