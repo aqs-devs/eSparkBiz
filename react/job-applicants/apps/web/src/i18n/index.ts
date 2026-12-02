@@ -2,17 +2,17 @@ import i18n from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
 
-import common from './locales/en/common.json';
-import basicInfo from './locales/en/applicants/basicInfo.json';
-import auth from './locales/en/auth.json';
-import users from './locales/en/users.json';
+import common from './locales/en/common.json' with { type: 'json' };
+import basicInfo from './locales/en/applicants/basicInfo.json' with { type: 'json' };
+import auth from './locales/en/auth.json' with { type: 'json' };
+import users from './locales/en/users.json' with { type: 'json' };
 
-import commonAr from './locales/ar/common.json';
-import basicInfoAr from './locales/ar/applicants/basicInfo.json';
-import authAr from './locales/ar/auth.json';
-import usersAr from './locales/ar/users.json';
-import docs from './locales/en/docs.json';
-import docsAr from './locales/ar/docs.json';
+import commonAr from './locales/ar/common.json' with { type: 'json' };
+import basicInfoAr from './locales/ar/applicants/basicInfo.json' with { type: 'json' };
+import authAr from './locales/ar/auth.json' with { type: 'json' };
+import usersAr from './locales/ar/users.json' with { type: 'json' };
+import docs from './locales/en/docs.json' with { type: 'json' };
+import docsAr from './locales/ar/docs.json' with { type: 'json' };
 
 export const resources = {
   en: {

@@ -1,5 +1,4 @@
-import Country from "country-state-city/lib/country";
-import State from "country-state-city/lib/state";
+import { City, Country, State } from 'country-state-city';
 import type { Option } from '@job-applicants/shared';
 
 export type { Option } from '@job-applicants/shared';
@@ -37,7 +36,6 @@ export async function getCityOptions(
     countryCode: string,
     stateCode: string,
 ): Promise<Option[]> {
-    const { default: City } = await import("country-state-city/lib/city");
     return City.getCitiesOfState(countryCode, stateCode).map((city) => ({
         value: city.name,
         label: city.name,

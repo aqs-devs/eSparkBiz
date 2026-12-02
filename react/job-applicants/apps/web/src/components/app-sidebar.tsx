@@ -34,6 +34,7 @@ export function AppSidebar() {
     return (
         <Sidebar
             side={i18n.dir() === 'rtl' ? 'right' : 'left'}
+            role="navigation"
             aria-label="Primary navigation"
             collapsible="icon"
         >

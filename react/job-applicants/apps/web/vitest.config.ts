@@ -4,6 +4,10 @@ import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath, URL } from 'node:url';
 
 export default defineConfig({
+    // Keep paths relative to this config file even when Vitest is launched
+    // from the monorepo root (for example, by an IDE test runner).
+    root: fileURLToPath(new URL('.', import.meta.url)),
+
     plugins: [
         react(),
         tailwindcss(),
