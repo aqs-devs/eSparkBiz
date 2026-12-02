@@ -1,0 +1,858 @@
+```
+Error: Playwright Test did not expect test() to be called here.
+Most common reasons include:
+- You are calling test() in a configuration file.
+- You are calling test() in a file that is imported by the configuration file.
+- You have two different versions of @playwright/test. This usually happens
+  when one of the dependencies in your package.json depends on @playwright/test.
+- You are calling test() from an async test.describe() block. Only sync ones are supported.Error: Playwright Test did not expect test() to be called here.
+Most common reasons include:
+- You are calling test() in a configuration file.
+- You are calling test() in a file that is imported by the configuration file.
+- You have two different versions of @playwright/test. This usually happens
+  when one of the dependencies in your package.json depends on @playwright/test.
+- You are calling test() from an async test.describe() block. Only sync ones are supported.
+```
+```
+Error: Playwright Test did not expect test() to be called here.
+Most common reasons include:
+- You are calling test() in a configuration file.
+- You are calling test() in a file that is imported by the configuration file.
+- You have two different versions of @playwright/test. This usually happens
+  when one of the dependencies in your package.json depends on @playwright/test.
+- You are calling test() from an async test.describe() block. Only sync ones are supported.Error: Playwright Test did not expect test() to be called here.
+Most common reasons include:
+- You are calling test() in a configuration file.
+- You are calling test() in a file that is imported by the configuration file.
+- You have two different versions of @playwright/test. This usually happens
+  when one of the dependencies in your package.json depends on @playwright/test.
+- You are calling test() from an async test.describe() block. Only sync ones are supported.
+```
+in hooks/ 
+```
+Error: Vitest mocker was not initialized in this environment. vi.queueMock() is forbidden.Error: Vitest mocker was not initialized in this environment. vi.queueMock() is forbidden.
+```
+in fields/
+```
+Error: Vitest failed to find the current suite. One of the following is possible:
+- "vitest" is imported directly without running "vitest" command
+- "vitest" is imported inside "globalSetup" (to fix this, use "setupFiles" instead, because "globalSetup" runs in a different context)
+- "vitest" is imported inside Vite / Vitest config file
+- Otherwise, it might be a Vitest bug. Please report it to https://github.com/vitest-dev/vitest/issues
+```
+all these are errors seen in the ui of playwright 
+
+and this is the output:
+```
+<div class="xterm-rows" aria-hidden="true" style="line-height: normal; letter-spacing: 7.15px;">
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">Error: Cannot find module
+            'D:\dev\eSparkBiz\react\job-applicants\node_modules\country-state-city\lib\country' imported from
+            D:\dev\eSparkBiz\react\job-applic</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">ants\apps\web\src\modules\applicants\sections\basic-info\lib\location.ts</span>
+    </div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">Did you mean to import "country-state-city/lib/country.js"?</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">TypeError: Module
+            "file:///D:/dev/eSparkBiz/react/job-applicants/apps/web/src/i18n/locales/en/common.json" needs an import
+            attribute of "type: json"</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">TypeError: Module
+            "file:///D:/dev/eSparkBiz/react/job-applicants/apps/web/src/i18n/locales/en/common.json" needs an import
+            attribute of "type: json"</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">Error: Vitest failed to find the current suite. One of the following is
+            possible:</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">- "vitest" is imported directly without running "vitest" command</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">- "vitest" is imported inside "globalSetup" (to fix this, use "setupFiles"
+            instead, because "globalSetup" runs in a different context)</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">- "vitest" is imported inside Vite / Vitest config file</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">- Otherwise, it might be a Vitest bug. Please report it to
+            https://github.com/vitest-dev/vitest/issues</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at assert
+            (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1631:9)</span>
+    </div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at getCurrentSuite
+            (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1666:2)</span>
+    </div>
+
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at Object.&lt;anonymous&gt;
+            (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1563:2)</span>
+    </div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at test
+            (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:599:14)</span>
+    </div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at
+            D:\dev\eSparkBiz\react\job-applicants\apps\web\src\modules\applicants\sections\basic-info\components\fields\InputField.test.tsx:59:1</span>
+    </div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">Error: Vitest failed to find the current suite. One of the following is
+            possible:</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">- "vitest" is imported directly without running "vitest" command</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">- "vitest" is imported inside "globalSetup" (to fix this, use "setupFiles"
+            instead, because "globalSetup" runs in a different context)</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">- "vitest" is imported inside Vite / Vitest config file</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">- Otherwise, it might be a Vitest bug. Please report it to
+            https://github.com/vitest-dev/vitest/issues</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at assert
+            (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1631:9)</span>
+    </div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at getCurrentSuite
+            (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1666:2)</span>
+    </div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at Object.&lt;anonymous&gt;
+            (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1563:2)</span>
+    </div>
+
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at test
+            (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:599:14)</span>
+    </div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at
+            D:\dev\eSparkBiz\react\job-applicants\apps\web\src\modules\applicants\sections\basic-info\components\fields\PhoneField.test.tsx:13:1</span>
+    </div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">Error: Vitest failed to find the current suite. One of the following is
+            possible:</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">- "vitest" is imported directly without running "vitest" command</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">- "vitest" is imported inside "globalSetup" (to fix this, use "setupFiles"
+            instead, because "globalSetup" runs in a different context)</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">- "vitest" is imported inside Vite / Vitest config file</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">- Otherwise, it might be a Vitest bug. Please report it to
+            https://github.com/vitest-dev/vitest/issues</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at assert
+            (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1631:9)</span>
+    </div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at getCurrentSuite
+            (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1666:2)</span>
+    </div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at Object.&lt;anonymous&gt;
+            (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1563:2)</span>
+    </div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at test
+            (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:599:14)</span>
+    </div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at
+            D:\dev\eSparkBiz\react\job-applicants\apps\web\src\modules\applicants\sections\basic-info\components\fields\RadioField.test.tsx:13:1</span>
+    </div>
+
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">TypeError: Module
+            "file:///D:/dev/eSparkBiz/react/job-applicants/apps/web/src/i18n/locales/en/common.json" needs an import
+            attribute of "type: json"</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">Error: Vitest failed to find the current suite. One of the following is
+            possible:</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">- "vitest" is imported directly without running "vitest" command</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">- "vitest" is imported inside "globalSetup" (to fix this, use "setupFiles"
+            instead, because "globalSetup" runs in a different context)</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">- "vitest" is imported inside Vite / Vitest config file</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top">- Otherwise, it might be a Vitest bug. Please report it to
+            https://github.com/vitest-dev/vitest/issues</span></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"></div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at assert
+            (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1631:9)</span>
+    </div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at getCurrentSuite
+            (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1666:2)</span>
+    </div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at Object.&lt;anonymous&gt;
+            (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1563:2)</span>
+    </div>
+    <div style="width: 1122px; height: 15.2px; line-height: 15.2px; overflow: hidden;"><span
+            style="background-color: rgb(68, 71, 90); color: rgb(248, 248, 242); letter-spacing: -0.00975318px;"
+            class="xterm-decoration-top"> at test
+            (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:599:14)</span>
+    </div>
+</div>
+```
+feel free to ask questions
+
+---
+
+when i run it from this location: 
+```
+
+HP@LAPTOP-VALKYRIE UCRT64 /d/dev/eSparkBiz/react/job-applicants (main)
+$ npx playwright test --ui
+```
+only 1 test appears in the sidebar of playwritght ui. 
+
+here it is in the 'output'
+```
+———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————  [7:19:05 PM]
+Running 1 test using 1 worker
+
+  ✓  1 [setup] › tests\e2e\setup.ts:4:6 › prepare test database (39.2s)
+
+> api@1.0.0 db:seed:test
+> npm run db:migrate:test && npm run prepare:e2e -w @job-applicants/test-data
+
+
+> api@1.0.0 db:migrate:test
+> dotenv -e .env.test -- drizzle-kit migrate
+
+No config path provided, using default 'drizzle.config.ts'
+Reading config file 'D:\dev\eSparkBiz\react\job-applicants\apps\api\drizzle.config.ts'
+[â] migrations applied successfully!
+> @job-applicants/test-data@1.0.0 prepare:e2e
+> tsx --env-file=../../apps/api/.env.test src/prepare-e2e.ts
+
+Seeded E2E applicant 1.
+
+  1 passed (41.5s)———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————  [7:19:05 PM]
+Running 1 test using 1 worker
+
+  ✓  1 [setup] › tests\e2e\setup.ts:4:6 › prepare test database (39.2s)
+
+> api@1.0.0 db:seed:test
+> npm run db:migrate:test && npm run prepare:e2e -w @job-applicants/test-data
+
+
+> api@1.0.0 db:migrate:test
+> dotenv -e .env.test -- drizzle-kit migrate
+
+No config path provided, using default 'drizzle.config.ts'
+Reading config file 'D:\dev\eSparkBiz\react\job-applicants\apps\api\drizzle.config.ts'
+[â] migrations applied successfully!
+> @job-applicants/test-data@1.0.0 prepare:e2e
+> tsx --env-file=../../apps/api/.env.test src/prepare-e2e.ts
+
+Seeded E2E applicant 1.
+
+  1 passed (41.5s)
+```
+but when i run it in this location 
+```
+
+HP@LAPTOP-VALKYRIE UCRT64 /d/dev/eSparkBiz (main)
+$ npx playwright test --ui
+```
+i see many tests in the sidebar (more than 10)
+here's the output from that panel
+```
+
+Error: Vitest failed to find the current suite. One of the following is possible:
+- "vitest" is imported directly without running "vitest" command
+- "vitest" is imported inside "globalSetup" (to fix this, use "setupFiles" instead, because "globalSetup" runs in a different context)
+- "vitest" is imported inside Vite / Vitest config file
+- Otherwise, it might be a Vitest bug. Please report it to https://github.com/vitest-dev/vitest/issues
+
+    at assert (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1631:9)
+    at getCurrentSuite (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1666:2)
+    at Object.<anonymous> (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1563:2)
+    at test (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:599:14)
+    at D:\dev\eSparkBiz\react\job-applicants\apps\web\src\modules\applicants\sections\basic-info\components\BasicInfoForm.a11y.test.tsx:61:1
+Error: Vitest failed to find the current suite. One of the following is possible:
+- "vitest" is imported directly without running "vitest" command
+- "vitest" is imported inside "globalSetup" (to fix this, use "setupFiles" instead, because "globalSetup" runs in a different context)
+- "vitest" is imported inside Vite / Vitest config file
+- Otherwise, it might be a Vitest bug. Please report it to https://github.com/vitest-dev/vitest/issues
+
+    at assert (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1631:9)
+    at getCurrentSuite (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1666:2)
+    at Object.<anonymous> (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1563:2)
+    at test (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:599:14)
+    at D:\dev\eSparkBiz\react\job-applicants\apps\web\src\modules\applicants\sections\basic-info\components\fields\DateField.test.tsx:13:1
+Error: Vitest failed to find the current suite. One of the following is possible:
+- "vitest" is imported directly without running "vitest" command
+- "vitest" is imported inside "globalSetup" (to fix this, use "setupFiles" instead, because "globalSetup" runs in a different context)
+- "vitest" is imported inside Vite / Vitest config file
+- Otherwise, it might be a Vitest bug. Please report it to https://github.com/vitest-dev/vitest/issues
+
+    at assert (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1631:9)
+    at getCurrentSuite (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1666:2)
+    at Object.<anonymous> (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1563:2)
+    at test (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:599:14)
+    at D:\dev\eSparkBiz\react\job-applicants\apps\web\src\modules\applicants\sections\basic-info\components\fields\FormField.test.tsx:68:1
+Error: Vitest failed to find the current suite. One of the following is possible:
+- "vitest" is imported directly without running "vitest" command
+- "vitest" is imported inside "globalSetup" (to fix this, use "setupFiles" instead, because "globalSetup" runs in a different context)
+- "vitest" is imported inside Vite / Vitest config file
+- Otherwise, it might be a Vitest bug. Please report it to https://github.com/vitest-dev/vitest/issues
+
+    at assert (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1631:9)
+    at getCurrentSuite (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1666:2)
+    at Object.<anonymous> (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1563:2)
+    at test (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:599:14)
+    at D:\dev\eSparkBiz\react\job-applicants\apps\web\src\modules\applicants\sections\basic-info\components\fields\InputField.test.tsx:59:1
+Error: Vitest failed to find the current suite. One of the following is possible:
+- "vitest" is imported directly without running "vitest" command
+- "vitest" is imported inside "globalSetup" (to fix this, use "setupFiles" instead, because "globalSetup" runs in a different context)
+- "vitest" is imported inside Vite / Vitest config file
+- Otherwise, it might be a Vitest bug. Please report it to https://github.com/vitest-dev/vitest/issues
+
+
+    at assert (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1631:9)
+    at getCurrentSuite (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1666:2)
+    at Object.<anonymous> (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1563:2)
+    at test (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:599:14)
+    at D:\dev\eSparkBiz\react\job-applicants\apps\web\src\modules\applicants\sections\basic-info\components\fields\PhoneField.test.tsx:13:1
+Error: Vitest failed to find the current suite. One of the following is possible:
+- "vitest" is imported directly without running "vitest" command
+- "vitest" is imported inside "globalSetup" (to fix this, use "setupFiles" instead, because "globalSetup" runs in a different context)
+- "vitest" is imported inside Vite / Vitest config file
+- Otherwise, it might be a Vitest bug. Please report it to https://github.com/vitest-dev/vitest/issues
+
+    at assert (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1631:9)
+    at getCurrentSuite (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1666:2)
+    at Object.<anonymous> (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1563:2)
+    at test (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:599:14)
+    at D:\dev\eSparkBiz\react\job-applicants\apps\web\src\modules\applicants\sections\basic-info\components\fields\RadioField.test.tsx:13:1
+Error: Vitest failed to find the current suite. One of the following is possible:
+- "vitest" is imported directly without running "vitest" command
+- "vitest" is imported inside "globalSetup" (to fix this, use "setupFiles" instead, because "globalSetup" runs in a different context)
+- "vitest" is imported inside Vite / Vitest config file
+- Otherwise, it might be a Vitest bug. Please report it to https://github.com/vitest-dev/vitest/issues
+
+    at assert (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1631:9)
+    at getCurrentSuite (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1666:2)
+    at Object.<anonymous> (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1563:2)
+    at test (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:599:14)
+    at D:\dev\eSparkBiz\react\job-applicants\apps\web\src\modules\applicants\sections\basic-info\components\fields\renderField.test.tsx:49:1
+Error: Vitest failed to find the current suite. One of the following is possible:
+- "vitest" is imported directly without running "vitest" command
+- "vitest" is imported inside "globalSetup" (to fix this, use "setupFiles" instead, because "globalSetup" runs in a different context)
+- "vitest" is imported inside Vite / Vitest config file
+- Otherwise, it might be a Vitest bug. Please report it to https://github.com/vitest-dev/vitest/issues
+
+    at assert (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1631:9)
+    at getCurrentSuite (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1666:2)
+    at Object.<anonymous> (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:1563:2)
+    at test (D:\dev\eSparkBiz\react\job-applicants\node_modules\@vitest\runner\dist\chunk-artifact.js:599:14)
+    at D:\dev\eSparkBiz\react\job-applicants\apps\web\src\modules\applicants\sections\basic-info\components\fields\SelectField.test.tsx:15:1
+Error: Vitest mocker was not initialized in this environment. vi.queueMock() is forbidden.
+    at Object.get (D:\dev\eSparkBiz\react\job-applicants\node_modules\vitest\dist\chunks\test.DNmyFkvJ.js:3676:9)
+    at Object.mock (D:\dev\eSparkBiz\react\job-applicants\node_modules\vitest\dist\chunks\test.DNmyFkvJ.js:3569:13)
+    at D:\dev\eSparkBiz\react\job-applicants\apps\web\src\modules\applicants\sections\basic-info\hooks\useBasicInfoForm.test.tsx:13:4
+Error: Vitest mocker was not initialized in this environment. vi.queueMock() is forbidden.
+    at Object.get (D:\dev\eSparkBiz\react\job-applicants\node_modules\vitest\dist\chunks\test.DNmyFkvJ.js:3676:9)
+    at Object.mock (D:\dev\eSparkBiz\react\job-applicants\node_modules\vitest\dist\chunks\test.DNmyFkvJ.js:3569:13)
+    at D:\dev\eSparkBiz\react\job-applicants\apps\web\src\modules\applicants\sections\basic-info\pages\ApplicantFormPage.test.tsx:9:4
+Error: Playwright Test did not expect test() to be called here.
+Most common reasons include:
+
+- You are calling test() in a configuration file.
+- You are calling test() in a file that is imported by the configuration file.
+- You have two different versions of @playwright/test. This usually happens
+  when one of the dependencies in your package.json depends on @playwright/test.
+- You are calling test() from an async test.describe() block. Only sync ones are supported.
+    at _TestTypeImpl._currentSuite (D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:2263:13)
+    at _TestTypeImpl._createTest (D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:2277:24)
+    at D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:1209:12
+    at Object.<anonymous> (D:\dev\eSparkBiz\react\job-applicants\tests\e2e\accessibility.spec.ts:4:1)
+Error: Playwright Test did not expect test() to be called here.
+Most common reasons include:
+- You are calling test() in a configuration file.
+- You are calling test() in a file that is imported by the configuration file.
+- You have two different versions of @playwright/test. This usually happens
+  when one of the dependencies in your package.json depends on @playwright/test.
+- You are calling test() from an async test.describe() block. Only sync ones are supported.
+    at _TestTypeImpl._currentSuite (D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:2263:13)
+    at _TestTypeImpl._createTest (D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:2277:24)
+    at D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:1209:12
+    at Object.<anonymous> (D:\dev\eSparkBiz\react\job-applicants\tests\e2e\app.spec.ts:3:1)
+Error: Playwright Test did not expect test() to be called here.
+Most common reasons include:
+- You are calling test() in a configuration file.
+- You are calling test() in a file that is imported by the configuration file.
+- You have two different versions of @playwright/test. This usually happens
+  when one of the dependencies in your package.json depends on @playwright/test.
+- You are calling test() from an async test.describe() block. Only sync ones are supported.
+    at _TestTypeImpl._currentSuite (D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:2263:13)
+    at _TestTypeImpl._createTest (D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:2277:24)
+    at D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:1209:12
+    at Object.<anonymous> (D:\dev\eSparkBiz\react\job-applicants\tests\e2e\applicants.spec.ts:3:1)
+Error: Playwright Test did not expect test() to be called here.
+Most common reasons include:
+- You are calling test() in a configuration file.
+- You are calling test() in a file that is imported by the configuration file.
+- You have two different versions of @playwright/test. This usually happens
+  when one of the dependencies in your package.json depends on @playwright/test.
+- You are calling test() from an async test.describe() block. Only sync ones are supported.
+    at _TestTypeImpl._currentSuite (D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:2263:13)
+    at _TestTypeImpl._createTest (D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:2277:24)
+    at D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:1209:12
+    at Object.<anonymous> (D:\dev\eSparkBiz\react\job-applicants\tests\e2e\create-applicant.spec.ts:3:1)
+Error: Playwright Test did not expect test() to be called here.
+Most common reasons include:
+- You are calling test() in a configuration file.
+- You are calling test() in a file that is imported by the configuration file.
+- You have two different versions of @playwright/test. This usually happens
+  when one of the dependencies in your package.json depends on @playwright/test.
+- You are calling test() from an async test.describe() block. Only sync ones are supported.
+    at _TestTypeImpl._currentSuite (D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:2263:13)
+
+    at _TestTypeImpl._createTest (D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:2277:24)
+    at D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:1209:12
+    at Object.<anonymous> (D:\dev\eSparkBiz\react\job-applicants\tests\e2e\delete-applicant.spec.ts:3:1)
+Error: Playwright Test did not expect test() to be called here.
+Most common reasons include:
+- You are calling test() in a configuration file.
+- You are calling test() in a file that is imported by the configuration file.
+- You have two different versions of @playwright/test. This usually happens
+  when one of the dependencies in your package.json depends on @playwright/test.
+- You are calling test() from an async test.describe() block. Only sync ones are supported.
+    at _TestTypeImpl._currentSuite (D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:2263:13)
+    at _TestTypeImpl._createTest (D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:2277:24)
+    at D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:1209:12
+    at Object.<anonymous> (D:\dev\eSparkBiz\react\job-applicants\tests\e2e\edit-applicant.spec.ts:3:1)
+Error: Playwright Test did not expect test() to be called here.
+Most common reasons include:
+- You are calling test() in a configuration file.
+- You are calling test() in a file that is imported by the configuration file.
+- You have two different versions of @playwright/test. This usually happens
+  when one of the dependencies in your package.json depends on @playwright/test.
+- You are calling test() from an async test.describe() block. Only sync ones are supported.
+    at _TestTypeImpl._currentSuite (D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:2263:13)
+    at _TestTypeImpl._createTest (D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:2277:24)
+    at D:\dev\eSparkBiz\react\job-applicants\node_modules\playwright\lib\common\index.js:1209:12
+    at Object.<anonymous> (D:\dev\eSparkBiz\react\job-applicants\tests\e2e\restore-applicant.spec.ts:3:1)
+
+```
+
+---
+
+```
+HP@LAPTOP-VALKYRIE UCRT64 /d/dev/eSparkBiz/react/job-applicants (main)
+```
+$ npm run test:e2e
+
+> test:e2e
+> playwright test
+
+
+Running 10 tests using 5 workers
+
+  ✓   1 [setup] › tests\e2e\setup.ts:4:6 › prepare test database (14.3s)
+
+> api@1.0.0 db:seed:test
+> npm run db:migrate:test && npm run prepare:e2e -w @job-applicants/test-data
+
+
+> api@1.0.0 db:migrate:test
+> dotenv -e .env.test -- drizzle-kit migrate
+
+No config path provided, using default 'drizzle.config.ts'
+Reading config file 'D:\dev\eSparkBiz\react\job-applicants\apps\api\drizzle.config.ts'
+[✓] migrations applied successfully!
+> @job-applicants/test-data@1.0.0 prepare:e2e
+> tsx --env-file=../../apps/api/.env.test src/prepare-e2e.ts
+
+Seeded E2E applicant 1.
+  ✓   2 [chromium] › tests\e2e\app.spec.ts:3:5 › loads the applicant form (4.0s)
+  ✘   3 [chromium] › tests\e2e\applicants.spec.ts:3:5 › can open an applicant from the list (8.8s)
+  ✘   4 [chromium] › tests\e2e\edit-applicant.spec.ts:3:5 › can edit and persist an applicant basic-info field (8.6s)
+  ✘   5 [chromium] › tests\e2e\create-applicant.spec.ts:3:5 › can create and open an applicant (12.5s)
+  ✘   6 [chromium] › tests\e2e\accessibility.spec.ts:4:5 › applicant form has no accessibility violations (5.3s)
+
+
+  1) [chromium] › tests\e2e\accessibility.spec.ts:4:5 › applicant form has no accessibility violations 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 39
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure all page content is contained by landmarks",
+    +     "help": "All page content should be contained by landmarks",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/region?application=playwright",
+    +     "id": "region",
+    +     "impact": "moderate",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "isIframe": false,
+    +             },
+    +             "id": "region",
+    +             "impact": "moderate",
+    +             "message": "Some page content is not contained by landmarks",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Some page content is not contained by landmarks",
+    +         "html": "<div class=\"group peer hidden text-sidebar-foreground md:block\" data-state=\"collapsed\" data-collapsible=\"icon\" data-variant=\"sidebar\" data-side=\"left\" data-slot=\"sidebar\">",
+    +         "impact": "moderate",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".group",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.keyboard",
+    +       "best-practice",
+    +       "RGAAv4",
+    +       "RGAA-9.2.1",
+    +     ],
+    +   },
+    + ]
+
+      11 |
+        at D:\dev\eSparkBiz\react\job-applicants\tests\e2e\accessibility.spec.ts:13:41
+
+    Error Context: test-results\accessibility-applicant-form-has-no-accessibility-violations-chromium\error-context.md
+
+  2) [chromium] › tests\e2e\applicants.spec.ts:3:5 › can open an applicant from the list ───────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: /applicants/i })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('heading', { name: /applicants/i })
+
+
+       8 |     ).toBeVisible();
+       9 |
+    > 10 |     const firstApplicant = page.getByRole('row', {
+         |       ^
+      11 |         name: /E2E Test Applicant/i,
+      12 |     });
+      13 |
+        at D:\dev\eSparkBiz\react\job-applicants\tests\e2e\applicants.spec.ts:10:7
+
+    Error Context: test-results\applicants-can-open-an-applicant-from-the-list-chromium\error-context.md
+
+  3) [chromium] › tests\e2e\create-applicant.spec.ts:3:5 › can create and open an applicant ────────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/applicants\/basic-info/
+    Received string:  "http://127.0.0.1:5173/applicants/new"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        14 × locator resolved to <html lang="en" dir="ltr" class="light">…</html>
+           - unexpected value "http://127.0.0.1:5173/applicants/new"
+
+
+    
+        at D:\dev\eSparkBiz\react\job-applicants\tests\e2e\create-applicant.spec.ts:57:33
+
+    Error Context: test-results\create-applicant-can-create-and-open-an-applicant-chromium\error-context.md
+
+  4) [chromium] › tests\e2e\edit-applicant.spec.ts:3:5 › can edit and persist an applicant basic-info field 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('row', { name: /E2E Test Applicant/i })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('row', { name: /E2E Test Applicant/i })
+
+
+       9 |     await expect(applicantRow).toBeVisible();
+      10 |     await applicantRow.getByRole('link').first().click();
+    > 11 |
+         | ^
+      12 |     await expect(page).toHaveURL(/\/applicants\/\d+\/basic-info/);
+      13 |     await page.getByRole('link', { name: 'Edit' }).click();
+      14 |
+        at D:\dev\eSparkBiz\react\job-applicants\tests\e2e\edit-applicant.spec.ts:11:41
+
+    Error Context: test-results\edit-applicant-can-edit-an-5fc76--applicant-basic-info-field-chromium\error-context.md
+
+  4 failed
+    [chromium] › tests\e2e\accessibility.spec.ts:4:5 › applicant form has no accessibility violations 
+    [chromium] › tests\e2e\applicants.spec.ts:3:5 › can open an applicant from the list ────────────
+    [chromium] › tests\e2e\create-applicant.spec.ts:3:5 › can create and open an applicant ─────────
+    [chromium] › tests\e2e\edit-applicant.spec.ts:3:5 › can edit and persist an applicant basic-info field 
+  4 did not run
+  2 passed (34.8s)
+
+when i run directly by cli, i see many tests, but on the ui, there is only 1
+
+---
+
+```
+—————————————————————————————————————————————————————————————————————————————————————————————————————————  [8:47:13 PM]
+Running 10 tests using 5 workers
+
+  ✓   1 [setup] › tests\e2e\setup.ts:4:6 › prepare test database (29.2s)
+
+> api@1.0.0 db:seed:test
+> npm run db:migrate:test && npm run prepare:e2e -w @job-applicants/test-data
+  ✓   2 [chromium] › tests\e2e\app.spec.ts:3:5 › loads the applicant form (40.2s)
+  ✘   3 [chromium] › tests\e2e\edit-applicant.spec.ts:3:5 › can edit and persist an applicant basic-info field (40.5s)
+  ✘   4 [chromium] › tests\e2e\applicants.spec.ts:3:5 › can open an applicant from the list (42.2s)
+  ✘   5 [chromium] › tests\e2e\create-applicant.spec.ts:3:5 › can create and open an applicant (40.6s)
+  ✘   6 [chromium] › tests\e2e\accessibility.spec.ts:4:5 › applicant form has no accessibility violations (41.2s)
+No config path provided, using default 'drizzle.config.ts'
+Reading config file 'D:\dev\eSparkBiz\react\job-applicants\apps\api\drizzle.config.ts'
+[â] migrations applied successfully!
+> @job-applicants/test-data@1.0.0 prepare:e2e
+> tsx --env-file=../../apps/api/.env.test src/prepare-e2e.ts
+
+Seeded E2E applicant 1.
+  ✓   2 [chromium] › tests\e2e\app.spec.ts:3:5 › loads the applicant form (24.8s)
+  ✘   3 [chromium] › tests\e2e\applicants.spec.ts:3:5 › can open an applicant from the list (15.4s)
+  ✘   4 [chromium] › tests\e2e\edit-applicant.spec.ts:3:5 › can edit and persist an applicant basic-info field (22.2s)
+  ✘   5 [chromium] › tests\e2e\create-applicant.spec.ts:3:5 › can create and open an applicant (28.8s)
+  ✘   6 [chromium] › tests\e2e\accessibility.spec.ts:4:5 › applicant form has no accessibility violations (23.4s)
+
+
+  1) [chromium] › tests\e2e\accessibility.spec.ts:4:5 › applicant form has no accessibility violations 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 39
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure all page content is contained by landmarks",
+    +     "help": "All page content should be contained by landmarks",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/region?application=playwright",
+    +     "id": "region",
+    +     "impact": "moderate",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "isIframe": false,
+    +             },
+    +             "id": "region",
+    +             "impact": "moderate",
+    +             "message": "Some page content is not contained by landmarks",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+
+    +   Some page content is not contained by landmarks",
+    +         "html": "<div class=\"group peer hidden text-sidebar-foreground md:block\" data-state=\"collapsed\" data-collapsible=\"icon\" data-variant=\"sidebar\" data-side=\"left\" data-slot=\"sidebar\">",
+    +         "impact": "moderate",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".group",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.keyboard",
+    +       "best-practice",
+    +       "RGAAv4",
+    +       "RGAA-9.2.1",
+    +     ],
+    +   },
+    + ]
+
+      11 |
+        at D:\dev\eSparkBiz\react\job-applicants\tests\e2e\accessibility.spec.ts:13:41
+
+    Error Context: test-results\accessibility-applicant-form-has-no-accessibility-violations-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\accessibility-applicant-form-has-no-accessibility-violations-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\accessibility-applicant-form-has-no-accessibility-violations-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\e2e\applicants.spec.ts:3:5 › can open an applicant from the list ───────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('row', { name: /E2E Test Applicant/i })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('row', { name: /E2E Test Applicant/i })
+
+
+      12 |     });
+      13 |
+    > 14 |     await expect(firstApplicant).toBeVisible();
+         |                                           ^
+      15 |
+      16 |     await firstApplicant.getByRole('link').first().click();
+      17 |
+        at D:\dev\eSparkBiz\react\job-applicants\tests\e2e\applicants.spec.ts:14:43
+
+    Error Context: test-results\applicants-can-open-an-applicant-from-the-list-chromium\error-context.md
+
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\applicants-can-open-an-applicant-from-the-list-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\applicants-can-open-an-applicant-from-the-list-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests\e2e\create-applicant.spec.ts:3:5 › can create and open an applicant ────────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/applicants\/basic-info/
+    Received string:  "http://127.0.0.1:5173/applicants/new"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        7 × locator resolved to <html lang="en" dir="ltr" class="light">…</html>
+          - unexpected value "http://127.0.0.1:5173/applicants/new"
+
+
+    
+        at D:\dev\eSparkBiz\react\job-applicants\tests\e2e\create-applicant.spec.ts:57:33
+
+    Error Context: test-results\create-applicant-can-create-and-open-an-applicant-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\create-applicant-can-create-and-open-an-applicant-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\create-applicant-can-create-and-open-an-applicant-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests\e2e\edit-applicant.spec.ts:3:5 › can edit and persist an applicant basic-info field 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('row', { name: /E2E Test Applicant/i })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('row', { name: /E2E Test Applicant/i })
+
+       9 |     await expect(applicantRow).toBeVisible();
+      10 |     await applicantRow.getByRole('link').first().click();
+    > 11 |
+         | ^
+      12 |     await expect(page).toHaveURL(/\/applicants\/\d+\/basic-info/);
+      13 |     await page.getByRole('link', { name: 'Edit' }).click();
+      14 |
+        at D:\dev\eSparkBiz\react\job-applicants\tests\e2e\edit-applicant.spec.ts:11:41
+
+    Error Context: test-results\edit-applicant-can-edit-an-5fc76--applicant-basic-info-field-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\edit-applicant-can-edit-an-5fc76--applicant-basic-info-field-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\edit-applicant-can-edit-an-5fc76--applicant-basic-info-field-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [chromium] › tests\e2e\accessibility.spec.ts:4:5 › applicant form has no accessibility violations 
+    [chromium] › tests\e2e\applicants.spec.ts:3:5 › can open an applicant from the list ────────────
+    [chromium] › tests\e2e\create-applicant.spec.ts:3:5 › can create and open an applicant ─────────
+    [chromium] › tests\e2e\edit-applicant.spec.ts:3:5 › can edit and persist an applicant basic-info field 
+  4 did not run
+  2 passed (1.7m)
+
+```
+i see many things after unchecking setup. now i see 'projects: all'
