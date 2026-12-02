@@ -3,7 +3,7 @@
   "checkpoint_id": "01M8TW186HN5S3XBCB4JZM9C8Q",
   "strategy": "manual-commit",
   "branch": "main",
-  "checkpoints_count": 4,
+  "checkpoints_count": 5,
   "files_touched": [
     "react/job-applicants/playwright.config.ts"
   ],
@@ -14,13 +14,20 @@
       "compact_transcript": "/0/transcript.jsonl",
       "content_hash": "/0/content_hash.txt",
       "prompt": "/0/prompt.txt"
+    },
+    {
+      "metadata": "/1/metadata.json",
+      "transcript": "/1/full.jsonl",
+      "compact_transcript": "/1/transcript.jsonl",
+      "content_hash": "/1/content_hash.txt",
+      "prompt": "/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 386307,
+    "input_tokens": 393038,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 10675584,
-    "output_tokens": 33360,
-    "api_call_count": 149
+    "cache_read_tokens": 10685568,
+    "output_tokens": 33394,
+    "api_call_count": 150
   }
 }
