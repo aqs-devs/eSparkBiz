@@ -5,6 +5,9 @@ export const IdSchema = z.coerce
         error: 'Applicant ID must be a number.',
     })
     .int()
+    .refine(Number.isSafeInteger, {
+        message: 'Applicant ID must be a safe integer.',
+    })
     .positive('Applicant ID must be greater than 0.');
 
 export const IdParamsSchema = z.object({

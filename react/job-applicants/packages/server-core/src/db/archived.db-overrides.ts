@@ -1,4 +1,4 @@
-import type { Applicant, DB } from './db-types.js';
+import type { DB as MysqlDB } from './db-types.mysql.js';
 import type { ColumnType } from 'kysely';
 
 // // kysely-codegen types DATE columns as Date, but dateStrings: true in MySQL2
@@ -11,12 +11,12 @@ type DateTimeColumn = ColumnType<string, Date | string, Date | string>;
 // };
 
 // export type ApplicantOverride = FixDates<Applicant>;
-type ApplicantOverride = Omit<Applicant, 'createdAt' | 'deletedAt'> & {
+type ApplicantOverride = Omit<MysqlDB['applicant'], 'createdAt' | 'deletedAt'> & {
     // createdAt: ColumnType<Date, Date | string, Date | string>;
     createdAt: DateTimeColumn;
     deletedAt: DateTimeColumn | null;
 };
 
-export interface DBOverride extends Omit<DB, 'applicant'> {
+export interface DBOverride extends Omit<MysqlDB, 'applicant'> {
     applicant: ApplicantOverride;
 }

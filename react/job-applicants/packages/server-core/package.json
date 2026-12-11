@@ -30,6 +30,7 @@
       "country-state-city": "^3.2.1",
       "express-validator": "^7.3.2",
       "kysely": "^0.28.16",
-      "mysql2": "^3.21.1"
+      "mysql2": "^3.21.1",
+      "pg": "^8.23.1"
     }
 }

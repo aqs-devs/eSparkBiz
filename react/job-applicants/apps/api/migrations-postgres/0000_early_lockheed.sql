@@ -1,0 +1,4 @@
+-- Existing PostgreSQL schema baseline.
+-- The populated Aiven database already contains these objects and data.
+-- This baseline intentionally executes no DDL. Future migrations must be
+-- generated from the PostgreSQL snapshot and reviewed before execution.

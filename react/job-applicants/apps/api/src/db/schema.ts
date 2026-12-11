@@ -1,61 +1,67 @@
-import { mysqlTable, mysqlSchema, type AnyMySqlColumn, primaryKey, unique, int, varchar, char, mysqlEnum, date, timestamp, datetime, index, foreignKey, bigint } from "drizzle-orm/mysql-core"
-import { sql } from "drizzle-orm"
+import { sql } from 'drizzle-orm';
+import {
+    bigint,
+    date,
+    index,
+    pgSchema,
+    primaryKey,
+    timestamp,
+    unique,
+    varchar,
+} from 'drizzle-orm/pg-core';
 
-export const applicant = mysqlTable("applicant", {
-	id: int({ unsigned: true }).autoincrement().notNull(),
-	firstName: varchar("first_name", { length: 20 }).notNull(),
-	lastName: varchar("last_name", { length: 20 }).notNull(),
-	designation: varchar({ length: 30 }).default('Intern').notNull(),
-	fullAddress: varchar("full_address", { length: 255 }),
-	email: varchar({ length: 100 }),
-	phone: varchar({ length: 20 }).notNull(),
-	country: char({ length: 2 }),
-	city: varchar({ length: 50 }),
-	// state: char({ length: 2 }),
-	state: varchar("state", { length: 10 }),
-	gender: mysqlEnum(['male','female','other']).notNull(),
-	// zipCode: char("zip_code", { length: 6 }), 
-	zipCode: varchar("zip_code", { length: 20 }), // international postal codes
-	relationshipStatus: mysqlEnum("relationship_status", ['single','committed']),
-	// you can use { mode: 'date' }, if you want to have Date as type for this column
-	dob: date({ mode: 'string' }).notNull(),
-	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow().notNull(),
-	deletedAt: datetime("deleted_at", { mode: 'string'}),
-},
-(table) => [
-    primaryKey({ columns: [table.id], name: "applicant_id"}),
-    unique("phone").on(table.phone),
-    unique("email").on(table.email),
-    index("idx_applicant_last_name").on(table.lastName),
-]);
+const defaultdb = pgSchema('defaultdb');
 
-// export const kyselyMigration = mysqlTable("kysely_migration", {
-// 	name: varchar({ length: 255 }).notNull(),
-// 	timestamp: varchar({ length: 255 }).notNull(),
-// },
-// (table) => [
-// 	primaryKey({ columns: [table.name], name: "kysely_migration_name"}),
-// ]);
+export const gender = defaultdb.enum('applicant_gender_enum', ['male', 'female', 'other']);
+export const relationshipStatus = defaultdb.enum('applicant_relationship_status_enum', ['single', 'committed']);
+export const proficiency = defaultdb.enum('technologies_proficiency_enum', ['beginner', 'intermediate', 'expert']);
 
-// export const kyselyMigrationLock = mysqlTable("kysely_migration_lock", {
-// 	id: varchar({ length: 255 }).notNull(),
-// 	isLocked: int("is_locked").default(0).notNull(),
-// },
-// (table) => [
-// 	primaryKey({ columns: [table.id], name: "kysely_migration_lock_id"}),
-// ]);
+export const applicant = defaultdb.table(
+    'applicant',
+    {
+        id: bigint('id', { mode: 'bigint' })
+            .default(sql`nextval('defaultdb.applicant_id_seq'::regclass)`)
+            .notNull(),
+        firstName: varchar('first_name', { length: 20 }).notNull(),
+        lastName: varchar('last_name', { length: 20 }).notNull(),
+        designation: varchar('designation', { length: 30 }).default('Intern').notNull(),
+        fullAddress: varchar('full_address', { length: 255 }),
+        email: varchar('email', { length: 100 }),
+        phone: varchar('phone', { length: 20 }).notNull(),
+        country: varchar('country', { length: 2 }),
+        city: varchar('city', { length: 50 }),
+        state: varchar('state', { length: 10 }),
+        gender: gender('gender').notNull(),
+        zipCode: varchar('zip_code', { length: 20 }),
+        relationshipStatus: relationshipStatus('relationship_status'),
+        dob: date('dob', { mode: 'string' }).notNull(),
+        createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).default(sql`CURRENT_TIMESTAMP`).notNull(),
+        deletedAt: timestamp('deleted_at', { withTimezone: true, mode: 'string' }),
+    },
+    (table) => [
+        primaryKey({ columns: [table.id], name: 'applicant_id' }),
+        unique('phone').on(table.phone),
+        unique('email').on(table.email),
+        index('idx_applicant_last_name').on(table.lastName),
+    ],
+);
 
-export const technologies = mysqlTable("technologies", {
-	id: bigint({ mode: "number", unsigned: true }).autoincrement().notNull(),
-	applicantId: int("applicant_id", { unsigned: true }).notNull().references(() => applicant.id),
-	label: varchar({ length: 50 }).notNull(),
-	proficiency: mysqlEnum(['beginner','intermediate','expert']),
-	createdAt: timestamp("created_at", { mode: 'string' }).defaultNow(),
-	updatedAt: timestamp("updated_at", { mode: 'string' }).defaultNow().onUpdateNow(),
-	deletedAt: datetime("deleted_at", { mode: 'string'}),
-},
-(table) => [
-	index("idx_technologies_applicant_id").on(table.applicantId),
-	primaryKey({ columns: [table.id], name: "technologies_id"}),
-	unique("applicant_id").on(table.applicantId, table.label),
-]);
+export const technologies = defaultdb.table(
+    'technologies',
+    {
+        id: bigint('id', { mode: 'bigint' })
+            .default(sql`nextval('defaultdb.technologies_id_seq'::regclass)`)
+            .notNull(),
+        applicantId: bigint('applicant_id', { mode: 'bigint' }).notNull().references(() => applicant.id),
+        label: varchar('label', { length: 50 }).notNull(),
+        proficiency: proficiency('proficiency'),
+        createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).default(sql`CURRENT_TIMESTAMP`),
+        updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'string' }).default(sql`CURRENT_TIMESTAMP`),
+        deletedAt: timestamp('deleted_at', { withTimezone: true, mode: 'string' }),
+    },
+    (table) => [
+        primaryKey({ columns: [table.id], name: 'technologies_id' }),
+        unique('applicant_id').on(table.applicantId, table.label),
+        index('idx_technologies_applicant_id').on(table.applicantId),
+    ],
+);

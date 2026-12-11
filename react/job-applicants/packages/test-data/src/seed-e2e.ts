@@ -1,6 +1,5 @@
 import type { CreateBasicInfo } from '@job-applicants/schemas';
-import { db } from '@job-applicants/server-core';
-import { insert } from '@job-applicants/server-core/applicants/basic-info/repository';
+import { findAll, insert } from '@job-applicants/server-core/applicants/basic-info/repository';
 
 export const e2eApplicant: CreateBasicInfo = {
     firstName: 'E2E',
@@ -18,11 +17,11 @@ export const e2eApplicant: CreateBasicInfo = {
 };
 
 export async function seedE2e() {
-    const existingApplicant = await db
-        .selectFrom('applicant')
-        .select('id')
-        .where('email', '=', e2eApplicant.email)
-        .executeTakeFirst();
+    const existingApplicant = (await findAll({
+        pageSize: 1,
+        offset: 0,
+        filters: { email: [e2eApplicant.email] },
+    }))[0];
 
     if (existingApplicant) {
         console.log(`E2E applicant already exists (${existingApplicant.id}).`);
@@ -34,5 +33,4 @@ export async function seedE2e() {
 
 if (process.argv[1]?.endsWith('seed-e2e.ts')) {
     await seedE2e();
-    await db.destroy();
 }

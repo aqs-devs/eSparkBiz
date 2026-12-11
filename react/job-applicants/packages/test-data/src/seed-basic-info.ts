@@ -28,7 +28,7 @@
 
 import { basicInfoFactory } from './factories/basic-info.js';
 import { insertMany } from '@job-applicants/server-core/applicants/basic-info/repository';
-import { closeDb } from '@job-applicants/server-core';
+import { closeDb } from '@job-applicants/server-core/db/kysely.connector';
 
 const COUNT = 500000;
 const BATCH_SIZE = 500;

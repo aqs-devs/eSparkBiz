@@ -4,7 +4,9 @@
       "target": "ES2023",
       "module": "NodeNext",
       "moduleResolution": "NodeNext",
-      "noEmit": true
+      "noEmit": true,
+      "allowImportingTsExtensions": true,
+      "types": ["node"]
     },
     "include": ["src"]
 }

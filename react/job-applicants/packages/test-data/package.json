@@ -7,6 +7,7 @@
         ".": "./src/index.ts"
     },
     "scripts": {
+        "typecheck": "tsc --noEmit --ignoreDeprecations 6.0",
         "seed:local:basic-info": "tsx --env-file=../../apps/api/.env src/seed-basic-info.ts",
         "seed:aiven:basic-info": "tsx --env-file=../../apps/api/.env.aiven src/seed-basic-info.ts",
         "seed:e2e": "node --env-file-if-exists=../../apps/api/.env.test --import tsx src/seed-e2e.ts",

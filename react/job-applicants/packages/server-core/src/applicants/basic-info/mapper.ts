@@ -16,15 +16,11 @@
 // | `SELECT` result           | `Selectable<Applicant>` |
 
 // import type { DBOverride } from '../../db/db-overrides.js';
-import type { DB } from '../../db/db-types.js';
 import type {
     BasicInfo,
     CreateBasicInfo,
     UpdateBasicInfo,
 } from '@job-applicants/schemas';
-import { formBasicInfoFields } from '@job-applicants/shared';
-import type { Insertable, Selectable, Updateable } from 'kysely';
-import type { Applicant } from '../../db/db-types.ts';
 
 // console.log(
 //     formBasicInfoFields.map(f => ({
@@ -35,8 +31,23 @@ import type { Applicant } from '../../db/db-types.ts';
 
 // type ApplicantInsert = Insertable<Applicant>;
 // type ApplicantRow = Selectable<Applicant>;
-type ApplicantInsert = Insertable<DB['applicant']>;
-type ApplicantRow = Selectable<DB['applicant']>;
+type ApplicantRow = BasicInfo;
+
+export type ApplicantInsertValues = Pick<
+    CreateBasicInfo,
+    | 'firstName'
+    | 'lastName'
+    | 'designation'
+    | 'email'
+    | 'phone'
+    | 'country'
+    | 'city'
+    | 'state'
+    | 'gender'
+    | 'zipCode'
+    | 'relationshipStatus'
+    | 'dob'
+>;
 
 // export function toApplicantDbFields(body: CreateBasicInfo | UpdateBasicInfo) {
 //     const row = {} as ApplicantInsert;
@@ -64,28 +75,40 @@ export function toBasicInfoDto(applicant: ApplicantRow): BasicInfo {
 }
 
 // type ApplicantUpdate = Updateable<Applicant>;
-type ApplicantUpdate = Updateable<DB['applicant']>;
+export type ApplicantUpdateValues = Partial<UpdateBasicInfo>;
 
-export function toApplicantInsert(body: CreateBasicInfo): ApplicantInsert {
-    const row = {} as ApplicantInsert;
-
-    for (const field of formBasicInfoFields) {
-        (row as Record<string, unknown>)[field.dbColumn] = body[field.key];
-    }
-
-    return row;
+export function toApplicantInsert(body: CreateBasicInfo): ApplicantInsertValues {
+    return {
+        firstName: body.firstName,
+        lastName: body.lastName,
+        designation: body.designation,
+        email: body.email,
+        phone: body.phone,
+        country: body.country,
+        city: body.city,
+        state: body.state,
+        gender: body.gender,
+        zipCode: body.zipCode,
+        relationshipStatus: body.relationshipStatus,
+        dob: body.dob,
+    };
 }
 
-export function toApplicantUpdate(body: UpdateBasicInfo): ApplicantUpdate {
-    const row = {} as ApplicantUpdate;
+export function toApplicantUpdate(body: UpdateBasicInfo): ApplicantUpdateValues {
+    const row: ApplicantUpdateValues = {};
 
-    for (const field of formBasicInfoFields) {
-        const value = body[field.key];
-
-        if (value !== undefined) {
-            (row as Record<string, unknown>)[field.dbColumn] = value;
-        }
-    }
+    if (body.firstName !== undefined) row.firstName = body.firstName;
+    if (body.lastName !== undefined) row.lastName = body.lastName;
+    if (body.designation !== undefined) row.designation = body.designation;
+    if (body.email !== undefined) row.email = body.email;
+    if (body.phone !== undefined) row.phone = body.phone;
+    if (body.country !== undefined) row.country = body.country;
+    if (body.state !== undefined) row.state = body.state;
+    if (body.city !== undefined) row.city = body.city;
+    if (body.gender !== undefined) row.gender = body.gender;
+    if (body.zipCode !== undefined) row.zipCode = body.zipCode;
+    if (body.relationshipStatus !== undefined) row.relationshipStatus = body.relationshipStatus;
+    if (body.dob !== undefined) row.dob = body.dob;
 
     return row;
 }
