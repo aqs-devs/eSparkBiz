@@ -1,0 +1,71 @@
+name: PostgreSQL keepalive
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: react/job-applicants/package-lock.json
+
+      - name: Install existing PostgreSQL client dependency
+        working-directory: react/job-applicants
+        run: npm ci --ignore-scripts
+
+      - name: Run read-only PostgreSQL health check
+        working-directory: react/job-applicants
+        env:
+          POSTGRES_DATABASE_URL: ${{ secrets.POSTGRES_DATABASE_URL }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { Client } from 'pg';
+
+          const connectionString = process.env.POSTGRES_DATABASE_URL;
+          if (!connectionString) {
+            console.error('PostgreSQL keepalive failed: POSTGRES_DATABASE_URL is not configured.');
+            process.exit(1);
+          }
+
+          let client;
+
+          try {
+            // Remove connection-string SSL flags so the explicit TLS verification below
+            // cannot be weakened by sslmode=require or another URL option.
+            const databaseUrl = new URL(connectionString);
+            databaseUrl.searchParams.delete('sslmode');
+            databaseUrl.searchParams.delete('sslcert');
+            databaseUrl.searchParams.delete('sslrootcert');
+
+            client = new Client({
+              connectionString: databaseUrl.toString(),
+              ssl: { rejectUnauthorized: true },
+              connectionTimeoutMillis: 10_000,
+              query_timeout: 10_000,
+              statement_timeout: 10_000,
+            });
+
+            await client.connect();
+            await client.query('SELECT 1;');
+            console.log('PostgreSQL keepalive succeeded.');
+          } catch {
+            console.error('PostgreSQL keepalive failed.');
+            process.exitCode = 1;
+          } finally {
+            if (client) await client.end().catch(() => {});
+          }
+          NODE
