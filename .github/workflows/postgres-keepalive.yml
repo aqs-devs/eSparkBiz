@@ -31,9 +31,11 @@ jobs:
         working-directory: react/job-applicants
         env:
           POSTGRES_DATABASE_URL: ${{ secrets.POSTGRES_DATABASE_URL }}
+          POSTGRES_CA_CERT_PATH: apps/api/certs/ca.pem
         run: |
           node --input-type=module <<'NODE'
           import { Client } from 'pg';
+          import { readFileSync } from 'node:fs';
 
           const connectionString = process.env.POSTGRES_DATABASE_URL;
           if (!connectionString) {
@@ -53,7 +55,10 @@ jobs:
 
             client = new Client({
               connectionString: databaseUrl.toString(),
-              ssl: { rejectUnauthorized: true },
+              ssl: {
+                ca: readFileSync(process.env.POSTGRES_CA_CERT_PATH, 'utf8'),
+                rejectUnauthorized: true,
+              },
               connectionTimeoutMillis: 10_000,
               query_timeout: 10_000,
               statement_timeout: 10_000,
