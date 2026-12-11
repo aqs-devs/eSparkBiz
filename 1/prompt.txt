@@ -1,0 +1,76 @@
+## Task: Prevent Aiven PostgreSQL inactivity shutdown using GitHub Actions
+
+Set up a scheduled GitHub Actions workflow in the existing repository to periodically connect to the production Aiven PostgreSQL database and execute a harmless health-check query.
+
+### Requirements
+
+1. Inspect the existing repository and GitHub Actions workflows before making changes.
+2. Create a workflow at `.github/workflows/postgres-keepalive.yml`.
+3. Schedule it every 12 hours using a GitHub Actions cron expression.
+4. Support manual execution through `workflow_dispatch`.
+5. Connect using the `POSTGRES_DATABASE_URL` GitHub Actions repository secret.
+6. Execute only a read-only query, such as:
+   ```sql
+   SELECT 1;
+   ```
+7. Use PostgreSQL's SSL certificate verification. Do not disable TLS verification.
+8. Set a reasonable connection timeout.
+9. Print connection success or failure without exposing credentials or connection strings.
+10. Do not create, modify, or delete database records, tables, sequences, schemas, or migration metadata.
+11. Do not introduce a new paid service or external monitoring provider.
+12. Use the repository's existing tooling where practical. Avoid unnecessary dependencies.
+
+### GitHub configuration
+
+Inspect the repository's existing secrets and workflow conventions.
+
+If `POSTGRES_DATABASE_URL` is not configured as a GitHub Actions repository secret, report that I must add it manually. Never print or request the secret value in chat.
+
+Use GitHub CLI (`gh`) to inspect repository access and workflow status where possible.
+
+### Validation
+
+- Validate the workflow YAML.
+- Verify the cron expression.
+- Verify that the workflow uses the secret correctly.
+- Verify that the query is read-only.
+- Ensure no credentials are committed.
+- Run the workflow manually if the secret is already configured and the necessary permissions are available.
+- Inspect the execution result.
+
+### Important limitation
+
+This workflow is intended to prevent inactivity-related shutdowns. It cannot prevent Aiven from suspending or deleting a service because of plan expiration, scheduled retirement, billing, or provider policy.
+
+First inspect the actual Aiven shutdown reason if available. Do not claim that the workflow guarantees continued service availability.
+
+### Scope restrictions
+
+Do not change application code, database schema, migrations, Render configuration, or existing database contents.
+
+Do not commit or push without my approval.
+
+Complete the implementation and validation autonomously. At the end, report what was created, whether the GitHub secret exists, whether a manual run succeeded, and any action still required from me.
+
+
+you have to wokr on the folliwng project: `react/job-applicants`
+
+---
+
+The GitHub Actions workflow is ready. Complete the remaining setup.
+
+1. Locate the existing local PostgreSQL connection URL in `react/job-applicants/apps/api/.env.aiven`.
+2. Extract `POSTGRES_DATABASE_URL` without printing its value, password, or connection string.
+3. Use GitHub CLI to configure it as a repository secret:
+
+   `gh secret set POSTGRES_DATABASE_URL --repo aqs-devs/eSparkBiz`
+
+   Supply the extracted value through standard input. Do not place the secret in command arguments, logs, or temporary files.
+
+4. Verify that the secret exists using `gh secret list --repo aqs-devs/eSparkBiz`. Report its name only.
+5. Trigger the `postgres-keepalive.yml` workflow manually using GitHub CLI.
+6. Wait for completion and inspect the run logs. Confirm whether the PostgreSQL connection and `SELECT 1` succeeded.
+7. Do not print credentials, modify application files, or change the database.
+8. Do not commit or push unrelated changes.
+
+If authentication, secret extraction, or workflow execution fails, diagnose and resolve it autonomously where possible. Report only the final outcome and any action requiring me.
