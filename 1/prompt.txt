@@ -1,0 +1,567 @@
+# Task: Migrate Aqueous Application from MySQL to PostgreSQL
+
+## Context
+
+The Aqueous application currently uses MySQL with Drizzle ORM. Its database has been migrated to PostgreSQL on Aiven.
+
+The PostgreSQL database is already populated and must be treated as the source of truth for the new application configuration.
+
+### PostgreSQL connection
+
+- Provider: Aiven
+- Database: `defaultdb`
+- Schema: `defaultdb` (not `public`)
+- PostgreSQL version: 18.7
+- Tables:
+  - `applicant`
+  - `technologies`
+  - `__drizzle_migrations`
+
+Do not hardcode credentials. Use environment variables and preserve the existing secret-management approach.
+
+## Verified database state
+
+- `applicant`: 499,620 rows
+- `technologies`: 0 rows
+- `__drizzle_migrations`: 6 rows
+
+All three tables and their indexes, primary keys, and foreign key have been migrated.
+
+The following corrections have already been applied to PostgreSQL:
+- Original VARCHAR limits restored.
+- Timestamp insertion defaults restored.
+- A PostgreSQL trigger automatically updates `technologies.updated_at`.
+- Sequences verified and correctly positioned.
+- Original enum values preserved as PostgreSQL enum types.
+
+The MySQL source database remains untouched.
+
+## Requirements
+
+1. Inspect the repository architecture, database package, Drizzle configuration, schemas, migrations, seed scripts, queries, and environment variables.
+2. Identify all MySQL-specific dependencies and SQL constructs.
+3. Adapt the application to PostgreSQL using the appropriate Drizzle PostgreSQL driver and column types.
+4. Preserve the existing PostgreSQL schema name `defaultdb`. Do not assume `public`.
+5. Match the existing PostgreSQL database schema, including:
+   - Column names and types
+   - VARCHAR limits
+   - Enum definitions and values
+   - Nullability and defaults
+   - Primary and unique keys
+   - Foreign keys
+   - Indexes
+   - Timestamp behaviour
+6. Preserve existing applicant records. Do not drop, truncate, recreate, or overwrite migrated tables.
+7. Inspect how Drizzle migration history works. Do not blindly execute existing MySQL migrations against PostgreSQL.
+8. Adapt queries, pagination, sorting, filtering, transactions, and database-specific SQL where necessary.
+9. Preserve existing API contracts and frontend behaviour.
+10. Update environment variable documentation and deployment configuration.
+
+## Important constraints
+
+- Do not modify the MySQL database.
+- Do not run destructive migrations against PostgreSQL.
+- Do not reset sequences.
+- Do not delete existing migration history.
+- Do not introduce a second database abstraction unnecessarily.
+- Do not change unrelated application architecture.
+- Preserve the ability to roll back to the MySQL configuration until PostgreSQL has been validated.
+
+## Testing and validation
+
+- Verify database connectivity.
+- Verify all existing records remain accessible.
+- Test applicant CRUD operations.
+- Test soft deletion.
+- Test unique constraints.
+- Test foreign-key enforcement.
+- Test pagination, sorting, and filtering.
+- Test enum values.
+- Test timestamp defaults and automatic `updated_at`.
+- Run existing unit and integration tests.
+- Identify tests that need PostgreSQL-specific updates.
+
+## Expected deliverables
+
+1. Repository inspection findings.
+2. A migration implementation plan.
+3. Updated PostgreSQL-compatible code.
+4. Updated environment configuration examples.
+5. Updated tests.
+6. A list of remaining manual deployment steps.
+7. A summary of files changed and the reason for each change.
+
+First inspect and report the implementation plan. Do not modify files or execute database migrations until the plan has been reviewed.
+
+
+you are working with the follwoing project: `react/job-applicants`
+
+---
+
+# Phase 1: Implement PostgreSQL Runtime Connectivity
+
+## Objective
+
+Migrate Aqueous runtime database connectivity from MySQL to PostgreSQL while preserving the existing MySQL implementation as a rollback option.
+
+Repository:
+`D:\dev\eSparkBiz\react\job-applicants`
+
+## Current architecture
+
+```text
+server-core repository
+        ↓
+      Kysely
+        ↓
+   MysqlDialect
+        ↓
+    mysql2 Pool
+```
+
+Target architecture:
+
+```text
+server-core repository
+        ↓
+      Kysely
+        ↓
+  Database dialect selection
+       ↙          ↘
+  MysqlDialect  PostgresDialect
+       ↓          ↓
+  mysql2 Pool    pg Pool
+```
+
+## PostgreSQL connection details
+
+- Provider: Aiven
+- Host: `aqs-aqueous.k.aivencloud.com`
+- Port: `24860`
+- Database: `defaultdb`
+- User: `avnadmin`
+- Schema: `defaultdb`
+- SSL: Required
+- CA certificate: Configurable through an environment variable.
+- PostgreSQL version: 18.7
+
+Never hardcode credentials or certificate paths.
+
+## Tasks
+
+### 1. Inspect existing implementation
+
+Read:
+- `packages/server-core/src/db/kysely.connector.ts`
+- `packages/server-core/package.json`
+- `apps/api/package.json`
+- Existing environment configuration and validation.
+- Existing Kysely plugins and database lifecycle handling.
+
+Understand the current connector before changing it.
+
+### 2. Introduce explicit database selection
+
+Support:
+
+- `DB_DIALECT=mysql`
+- `DB_DIALECT=postgres`
+
+Keep the existing MySQL configuration operational.
+
+Use separate connection variables where appropriate:
+
+- `MYSQL_DATABASE_URL`
+- `POSTGRES_DATABASE_URL`
+
+Do not silently change the meaning of existing environment variables.
+
+Validate configuration at startup and provide clear errors for missing or invalid settings.
+
+### 3. Implement PostgreSQL connectivity
+
+Use:
+
+- Kysely `PostgresDialect`
+- `pg` Pool
+- Appropriate SSL configuration for Aiven.
+- Configurable CA certificate.
+- Explicit PostgreSQL `search_path=defaultdb`.
+
+Do not disable certificate verification in production.
+
+Preserve the existing exported interfaces:
+
+- `db`
+- `closeDb`
+
+Preserve existing Kysely plugins and connection lifecycle behaviour.
+
+### 4. Preserve MySQL rollback
+
+Keep the existing MySQL connector functional.
+
+Selecting `DB_DIALECT=mysql` must continue using the original MySQL driver and connection configuration.
+
+Do not delete MySQL dependencies or archived implementations in this phase.
+
+### 5. Regenerate Kysely database types
+
+Inspect the existing code-generation configuration.
+
+Prepare PostgreSQL-compatible Kysely type generation targeting the `defaultdb` schema.
+
+Important actual PostgreSQL types:
+
+- `applicant.id`: BIGINT
+- `technologies.id`: BIGINT
+- `technologies.applicant_id`: BIGINT
+- `__drizzle_migrations.id`: BIGINT
+- `applicant.gender`: PostgreSQL enum
+- `applicant.relationship_status`: PostgreSQL enum
+- `technologies.proficiency`: PostgreSQL enum
+- Timestamp columns: TIMESTAMPTZ
+
+Do not assume MySQL types or generated insert-result behaviour.
+
+Do not change repository queries yet unless required to make the connector compile.
+
+### 6. Add connection verification
+
+Provide a safe way to verify PostgreSQL connectivity.
+
+The verification must:
+- Connect using the selected dialect.
+- Report the database name.
+- Report the current schema/search path.
+- Confirm PostgreSQL is the active database.
+- Close the connection cleanly.
+
+Do not print passwords, connection URLs, or certificate contents.
+
+### 7. Tests
+
+Add or update targeted tests for:
+- Database dialect selection.
+- Missing environment variables.
+- PostgreSQL connection configuration.
+- MySQL rollback configuration.
+- Connection cleanup.
+
+Do not connect to or modify the production database during automated tests.
+
+## Strict restrictions
+
+- Do not modify production PostgreSQL tables.
+- Do not execute Drizzle migrations.
+- Do not modify migration history.
+- Do not reset sequences.
+- Do not drop, truncate, or recreate tables.
+- Do not modify applicant records.
+- Do not change frontend or API contracts.
+- Do not convert the Drizzle schema in this phase.
+- Do not remove MySQL support.
+
+## Deliverables
+
+1. Working PostgreSQL connector.
+2. Preserved MySQL connector.
+3. Updated dependencies.
+4. PostgreSQL Kysely type-generation configuration.
+5. Connection verification command or script.
+6. Relevant automated tests.
+7. Updated `.env.example`.
+8. List of modified files and reasons.
+9. Commands executed and their results.
+10. Any unresolved issues.
+
+## Completion criteria
+
+Phase 1 is complete when:
+
+- The application can select either database dialect.
+- PostgreSQL connectivity works with SSL verification.
+- The PostgreSQL connection uses schema `defaultdb`.
+- Existing Kysely repository interfaces remain intact.
+- MySQL rollback remains available.
+- Typecheck and relevant tests pass.
+
+Implement Phase 1 only. Do not proceed to application query changes, Drizzle schema conversion, or migration-history reconciliation.
+
+---
+
+Review and correct the Phase 1 implementation based on these findings.
+
+1. Validate `POSTGRES_SCHEMA` before interpolating it into PostgreSQL startup options. Reject invalid schema identifiers.
+2. Preserve the original MySQL SSL behavior. The previous connector used a fixed CA certificate path; ensure MySQL rollback still works without silently disabling TLS.
+3. Separate MySQL and PostgreSQL Kysely generated types. Update the respective code-generation commands so neither overwrites the other's output. Update the connector's type selection accordingly.
+4. Validate that each database URL uses the expected protocol for its selected dialect (`mysql:` or `postgres:`).
+5. Preserve existing connection cleanup and Kysely plugins.
+
+Constraints:
+- Do not connect to either production database.
+- Do not execute migrations or modify database contents.
+- Do not change application queries or begin Phase 2.
+- Keep MySQL rollback support.
+- Run relevant tests, workspace typechecking, and `git diff --check`.
+
+Report the exact files changed, explain the decisions, and provide verification results. Do not claim completion without showing the results.
+
+---
+
+One rollback issue remains.
+
+The original MySQL connector used this CA certificate by default:
+
+`apps/api/certs/ca.pem`
+
+The file still exists. However, the new configuration requires `MYSQL_CA_CERT_PATH` whenever `ssl-mode=REQUIRED` is set, and that variable is currently absent from `.env`.
+
+Please restore the previous behavior:
+
+1. When MySQL SSL is required, use `MYSQL_CA_CERT_PATH` if explicitly configured.
+2. Otherwise, fall back to the original `apps/api/certs/ca.pem` path.
+3. Fail clearly if the selected certificate does not exist or cannot be read.
+4. Keep `rejectUnauthorized: true`.
+5. Add tests for both the default certificate path and an explicitly configured path.
+6. Do not connect to production databases or execute migrations.
+
+Also address the previously identified PostgreSQL BIGINT type mismatch and report whether `RuntimeDB = MysqlDB | PostgresDB` preserves Kysely query type safety.
+
+Run tests, workspace typechecking, and `git diff --check`.
+
+---
+
+# Phase 2: PostgreSQL Compatibility Audit — Inspection Only
+
+## Objective
+
+Audit the existing application for PostgreSQL compatibility before implementing the database migration.
+
+The project currently uses:
+- Kysely as the runtime query builder.
+- MySQL through `mysql2`.
+- Drizzle for schema definitions and migration generation.
+- Express for the API.
+
+A PostgreSQL database has already been populated and validated. Phase 1 introduced a configurable PostgreSQL connection, a `pg` pool, and separate MySQL/PostgreSQL Kysely type definitions.
+
+**Do not modify any files during this phase.**
+
+## 1. Inspect all database access
+
+Inspect the complete repository, especially:
+
+- `packages/server-core/src/`
+- `apps/api/src/`
+- `apps/api/src/db/`
+- `packages/test-data/src/`
+- All seed scripts, test setup files, and database utilities.
+
+Identify every database query and database-specific operation.
+
+## 2. Identify PostgreSQL incompatibilities
+
+Check for:
+
+1. **Insert operations**
+   - MySQL `insertId` assumptions.
+   - PostgreSQL `RETURNING` requirements.
+   - Code that expects inserted IDs to be JavaScript numbers.
+   - Differences in Kysely insert-result handling.
+
+2. **Data types**
+   - BIGINT values returned as strings by `pg`.
+   - Date, timestamp, and timezone handling.
+   - Boolean values.
+   - ENUM values.
+   - Numeric and count results.
+   - NULL handling.
+
+3. **SQL syntax**
+   - MySQL-specific raw SQL.
+   - `AUTO_INCREMENT` and sequence handling.
+   - `ON DUPLICATE KEY UPDATE` versus PostgreSQL conflict handling.
+   - MySQL-specific functions and operators.
+   - Identifier quoting and case sensitivity.
+
+4. **Query behaviour**
+   - Pagination.
+   - Sorting and filtering.
+   - Joins and subqueries.
+   - Aggregations and `COUNT(*)`.
+   - Soft deletes.
+   - Transactions.
+   - Bulk inserts and updates.
+
+5. **Database tooling**
+   - Drizzle schema and configuration.
+   - Migration scripts and migration history.
+   - Kysely code generation.
+   - Seed scripts.
+   - E2E database preparation and reset logic.
+   - Environment variables and deployment configuration.
+
+## 3. Inspect the temporary runtime typing
+
+The current connector intentionally contains:
+
+`type RuntimeDB = MysqlDB;`
+
+This is a temporary compatibility shim. It means TypeScript still checks PostgreSQL runtime queries against the MySQL database type.
+
+Determine how to transition to PostgreSQL-specific types without introducing incorrect types or breaking the existing MySQL rollback path.
+
+Pay particular attention to BIGINT:
+- PostgreSQL BIGINT is returned as a string by `pg` by default.
+- Do not assume existing application code can safely treat these values as numbers.
+- Identify every affected function, API response, schema, and test.
+
+## 4. Required report
+
+Produce a report containing:
+
+### A. Compatibility inventory
+
+For each affected file, provide:
+- File path.
+- Relevant function or query.
+- Current behaviour.
+- PostgreSQL incompatibility, if any.
+- Required change.
+- Severity: Blocker, High, Medium, or Low.
+
+### B. Insert and ID handling
+
+Document the complete flow:
+
+`Database insert → Kysely result → Repository → Business logic → API response → Frontend`
+
+Identify where PostgreSQL BIGINT strings require changes.
+
+### C. Migration and schema assessment
+
+Compare:
+- Current Drizzle schema.
+- Existing PostgreSQL database schema.
+- Generated PostgreSQL Kysely types.
+- Existing imported migration history.
+
+Identify discrepancies. Do not execute migrations.
+
+### D. Implementation sequence
+
+Recommend the smallest safe sequence of implementation phases, including dependencies between changes.
+
+### E. Validation plan
+
+Specify the tests and commands needed to validate each phase.
+
+## 5. Strict restrictions
+
+- Do not edit, create, delete, or rename files.
+- Do not install or upgrade dependencies.
+- Do not connect to either production database.
+- Do not execute SQL against either database.
+- Do not run migrations or seed scripts.
+- Do not change environment files.
+- Do not expose credentials or print environment-variable values.
+- Do not assume that a query is compatible merely because Kysely accepts it.
+
+You may inspect source code, package scripts, generated types, existing tests, and migration files.
+
+At the end, report the findings and wait for approval before implementing anything.
+
+---
+
+# Phase 2A: Database Type Boundary and ID Normalization
+
+Implement only the database type boundary and ID normalization identified in the PostgreSQL compatibility audit.
+
+## Decisions
+
+1. Preserve the existing API contract: applicant IDs remain JavaScript numbers.
+2. PostgreSQL BIGINT values remain strings at the database boundary.
+3. Convert database IDs to numbers only through a shared safe-integer validation utility.
+4. Preserve the existing MySQL rollback path.
+5. Keep MySQL and PostgreSQL database types separate.
+
+## Tasks
+
+### 1. Inspect the current implementation
+
+Review:
+- `kysely.connector.ts`
+- `db-types.ts`
+- `db-types.mysql.ts`
+- `db-types.postgres.ts`
+- Existing repository and service interfaces.
+
+Understand how the selected dialect determines the runtime database connection.
+
+### 2. Establish a properly typed database boundary
+
+Remove the temporary `RuntimeDB = MysqlDB` assumption.
+
+Design a dialect-aware boundary that does not incorrectly type PostgreSQL queries as MySQL queries.
+
+Requirements:
+- MySQL uses `MysqlDB`.
+- PostgreSQL uses `PostgresDB`.
+- Do not use broad `any` types.
+- Do not use unsafe type assertions to conceal dialect differences.
+- Do not unnecessarily change existing repository behaviour.
+- Explain how the selected database instance receives the correct type.
+
+If the existing repository architecture cannot support both dialects cleanly without significant changes, report the limitation before making an architectural rewrite.
+
+### 3. Introduce safe ID normalization
+
+Create a reusable utility that:
+- Accepts PostgreSQL BIGINT string values.
+- Converts them to JavaScript numbers.
+- Rejects non-positive IDs where the application requires positive IDs.
+- Rejects values outside `Number.MAX_SAFE_INTEGER`.
+- Does not silently lose precision.
+
+Add unit tests covering:
+- `"1"` → `1`
+- `"501620"` → `501620`
+- `"9007199254740991"` → valid
+- `"9007199254740992"` → rejected
+- `"0"` → rejected
+- `"-1"` → rejected
+- `"invalid"` → rejected
+
+Keep the API-facing ID type as `number`.
+
+### 4. Do not implement yet
+
+Do not:
+- Change applicant insert handling.
+- Add `RETURNING` clauses.
+- Modify repository query behaviour.
+- Convert the Drizzle schema.
+- Modify migration files or migration history.
+- Change E2E setup.
+- Connect to either database.
+- Execute SQL or migrations.
+- Modify environment files.
+
+These belong to subsequent phases.
+
+### 5. Validation
+
+Run:
+- Relevant unit tests.
+- Workspace typecheck.
+- `git diff --check`.
+
+Report:
+- Files changed.
+- How dialect-specific typing works.
+- How ID normalization works.
+- Any remaining type limitations.
+- Test results.
+
+Stop after Phase 2A and wait for review.
