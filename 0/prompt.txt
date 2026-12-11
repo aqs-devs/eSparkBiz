@@ -1,0 +1,8 @@
+can react redux be used in this project? if yes, then where? is the migrations to redux at that location recommended? if no, what is the current (better) tool being used? if yes, how?
+I have heard it from people around me that redux is more readily used in industry (compared to other state management libraries like zustand, flux and many more) so if you'd like to give suggestions, you may also do that.
+
+you may add any other question that you would like to answer.
+i want to see a wholesome picture.
+
+
+work on the folliwng project: `react/job-applicants`
