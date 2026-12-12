@@ -10,6 +10,7 @@ import i18n from './i18n';
 import { TooltipProvider } from '@job-applicants/ui/components/tooltip';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from './lib/queryClient';
+import { LoadingApplicants } from './modules/applicants/sections/basic-info/LoadingApplicants';
 
 function App() {
     useEffect(() => {
@@ -30,7 +31,7 @@ function App() {
     return (
         <>
             <NuqsAdapter>
-                <RouterProvider router={router} />
+                <RouterProvider router={router} fallbackElement={<LoadingApplicants />} />
             </NuqsAdapter>
         </>
     );
