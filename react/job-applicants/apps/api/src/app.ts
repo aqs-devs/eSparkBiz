@@ -16,7 +16,8 @@ import morgan from 'morgan';
 // import { usersRouter } from './modules/users/router.js';
 import handleError from './middleware/error-handler.js';
 // import { initializeConnection } from '../../../packages/server-core/src/db/mysql2.connector.js';
-import { openApiHandler, rpcHandler } from "@job-applicants/server-core";
+import { openApiHandler, postgresDb, rpcHandler } from "@job-applicants/server-core";
+import { sql } from 'kysely';
 
 const app = e();
 
@@ -74,6 +75,18 @@ app.use(e.json()); // React frontend sends JSON request bodies via POST. For oRP
 
 
 app.get('/ping', (req, res) => res.send('pong'))
+app.get('/health', async (_req, res) => {
+    try {
+        if (!postgresDb) {
+            res.status(503).json({ status: 'error', message: 'Database not configured' });
+            return;
+        }
+        await sql`SELECT 1;`.execute(postgresDb);
+        res.status(200).json({ status: 'ok' });
+    } catch {
+        res.status(503).json({ status: 'error' });
+    }
+});
 // app.get('/api-docs.json', (req, res) => res.json(generateOpenApiDocument()));
 
 
