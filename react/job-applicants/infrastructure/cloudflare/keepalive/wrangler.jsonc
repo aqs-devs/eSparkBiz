@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "postgres-keepalive-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-21",
+  "triggers": {
+    "crons": ["*/15 * * * *"]
+  },
+  "vars": {
+    "HEALTH_CHECK_URL": "https://aqs-api.onrender.com/health"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
