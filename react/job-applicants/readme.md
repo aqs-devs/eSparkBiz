@@ -9,7 +9,7 @@ Easy Apply for any job portal
 
 > **Note:** The demo runs on free-tier hosting. Its first request may take up to a minute while the server starts.
 
-### The Idea
+## The Idea
 
 Create account in Aqueous.
 
